@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Matemática – 7ª, 8ª e 9ª Classe</title>
+    <meta name="description"
+        content="Quiz de matemática da 7ª, 8ª ou 9ª classe com  objetivo de melhorar a capacidade de raciocínio lógico e resolução de problemas de forma rápida e eficiente. Interativo com cronómetro e pontuação em 20 valores.">
+    <meta name="author" content="Zassala Mário">
+    <link rel="stylesheet" href="quiz.css">
+
+</head>
+
+<body>
+    <div class="container">
+        <!-- Class Selection Screen -->
+        <div id="classSelectionScreen" class="class-selection-screen">
+            <h1>📐 Quiz de Matemática</h1>
+            <p class="subtitle">Escolhe a tua classe para começar</p>
+
+            <div class="class-grid">
+                <button class="class-card" onclick="selectClass(7)">
+                    <div class="class-number">7ª</div>
+                    <div class="class-label">Classe</div>
+                </button>
+                <button class="class-card" onclick="selectClass(8)">
+                    <div class="class-number">8ª</div>
+                    <div class="class-label">Classe</div>
+                </button>
+                <button class="class-card" onclick="selectClass(9)">
+                    <div class="class-number">9ª</div>
+                    <div class="class-label">Classe</div>
+                </button>
+            </div>
+
+            <div class="quiz-info">
+                <div class="quiz-info-item">
+                    <span class="icon">📝</span>
+                    <span><strong>15 perguntas</strong> sobre Matemática</span>
+                </div>
+                <div class="quiz-info-item">
+                    <span class="icon">⏱️</span>
+                    <span><strong>30-60 segundos</strong> por pergunta</span>
+                </div>
+                <div class="quiz-info-item">
+                    <span class="icon">🎯</span>
+                    <span>Pontuação de <strong>0 a 20 valores</strong></span>
+                </div>
+                <div class="quiz-info-item">
+                    <span class="icon">💡</span>
+                    <span>Feedback imediato com explicações</span>
+                </div>
+            </div>
+            <p class="footer-text">Desenvolvido com 😊 pelo professor
+                Zassala Mário | DobuArts</p>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="welcome-screen hidden">
+            <h1>📐 Quiz de Matemática</h1>
+            <p class="subtitle" id="classTitle">Teste os teus conhecimentos</p>
+
+            <div class="quiz-info">
+                <div class="quiz-info-item">
+                    <span class="icon">📝</span>
+                    <span><strong>15 perguntas</strong> sobre Matemática da <span id="selectedClassInfo">-</span>
+                        classe</span>
+                </div>
+                <div class="quiz-info-item">
+                    <span class="icon">⏱️</span>
+                    <span><strong>30-60 segundos</strong> por pergunta</span>
+                </div>
+                <div class="quiz-info-item">
+                    <span class="icon">🎯</span>
+                    <span>Pontuação de <strong>0 a 20 valores</strong></span>
+                </div>
+                <div class="quiz-info-item">
+                    <span class="icon">💡</span>
+                    <span>Feedback imediato com explicações</span>
+                </div>
+            </div>
+
+            <button class="btn" onclick="startQuiz()">Começar o Quiz</button>
+            <button class="btn btn-secondary" onclick="backToClassSelection()">Voltar à Seleção</button>
+            <p class="footer-text">Desenvolvido com 😊 pelo professor
+                Zassala Mário | DobuArts</p>
+        </div>
+
+        <!-- Question Screen -->
+        <div id="questionScreen" class="question-screen hidden">
+            <div class="question-header">
+                <span id="questionNumber">Pergunta 1 de 15</span>
+                <span id="timer" class="timer">⏱️ <span id="timeLeft">30</span>s</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill" style="width: 100%"></div>
+            </div>
+
+            <h2 id="questionText" class="question-text"></h2>
+
+            <div id="options" class="options"></div>
+
+            <div id="feedback" class="feedback hidden">
+                <p id="feedbackStatus" class="feedback-status"></p>
+                <p id="feedbackExplanation" class="feedback-explanation"></p>
+            </div>
+            <p class="footer-text">Desenvolvido com 😊 pelo professor
+                Zassala Mário | DobuArts</p>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="results-screen hidden">
+            <div id="resultsEmoji" class="results-emoji">🌟</div>
+            <h2 id="resultsTitle" class="results-title">Excelente!</h2>
+
+            <div class="results-box">
+                <div class="result-item">
+                    <p class="result-label">Perguntas corretas</p>
+                    <p class="result-value">
+                        <span id="correctCount">0</span>
+                        <span class="result-value-small"> / 15</span>
+                    </p>
+                </div>
+
+                <div class="progress-bar-result">
+                    <div id="progressFillResult" class="progress-fill-result" style="width: 0%"></div>
+                </div>
+
+                <div class="result-item" style="padding-top: 20px; border-top: 1px solid #e5e7eb;">
+                    <p class="result-label">Pontuação Final</p>
+                    <p class="result-value">
+                        <span id="finalScore">0.0</span>
+                        <span class="result-value-small"> / 20</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p class="stat-label">Taxa de acerto</p>
+                    <p class="stat-value"><span id="percentageValue">0</span>%</p>
+                </div>
+                <div class="stat-card">
+                    <p class="stat-label">Perguntas erradas</p>
+                    <p class="stat-value" id="wrongCount">0</p>
+                </div>
+            </div>
+
+            <button class="btn" onclick="restartQuiz()" style="margin-top: 30px;">Tentar Novamente</button>
+            <button class="btn btn-secondary" onclick="backToClassSelection()">Escolher Outra Classe</button>
+
+            <p class="footer-text">Continua a estudar para melhorar! 📚</p>
+        </div>
+    </div>
+
+    <script src="quiz.js">
+
+    </script>
+</body>
+
+</html>
